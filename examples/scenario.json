@@ -1,0 +1,24 @@
+{
+  "name": "echo-sleep-ramp",
+  "transport": {
+    "type": "stdio",
+    "command": "python",
+    "args": ["examples/echo_server.py"]
+  },
+  "calls": [
+    {"tool": "sleep", "arguments": {"ms": 20}, "weight": 3},
+    {"tool": "echo", "arguments": {"text": "ping"}, "weight": 1}
+  ],
+  "phases": [
+    {"name": "warmup", "concurrency": 4, "duration_s": 1, "warmup": true},
+    {"name": "c8", "concurrency": 8, "duration_s": 3},
+    {"name": "c32", "concurrency": 32, "duration_s": 3},
+    {"name": "c64", "concurrency": 64, "duration_s": 3}
+  ],
+  "timeout_s": 10,
+  "gates": {
+    "max_p95_ms": 120,
+    "max_error_rate": 0.01,
+    "min_throughput_rps": 200
+  }
+}

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-load-lab"
+version = "0.1.0"
+description = "Load and latency harness for Model Context Protocol (MCP) servers."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Shriram K Vasudevan" }]
+keywords = ["mcp", "model-context-protocol", "load-testing", "benchmark", "agents", "aaif"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.optional-dependencies]
+http = ["httpx>=0.27"]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+mcp-load-lab = "mcp_load_lab.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/shriramkv/mcp-load-lab"
+Issues = "https://github.com/shriramkv/mcp-load-lab/issues"
+
+[tool.setuptools.packages.find]
+include = ["mcp_load_lab*"]
